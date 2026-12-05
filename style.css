@@ -1,8 +1,5 @@
 
-/* =========================================
-   CARVER STREET FINDS
-   Premium Manila Travel Guide
-========================================= */
+/* CARVER STREET FINDS: Premium Manila Travel Guide */
 
 /* 1. DESIGN SYSTEM */
 
@@ -94,6 +91,7 @@ h3 {
 
 h1,
 h2,
+h3,
 .card-content h3,
 .detail-card h3,
 .best-time-copy h2,
@@ -171,7 +169,45 @@ button {
     color: var(--muted-color);
 }
 
-/* 3. HEADER AND NAVIGATION */
+/* 3. MAIN PAGE GRID */
+
+.page {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-areas:
+        "masthead masthead"
+        "side main"
+        "foot foot";
+    align-items: start;
+    gap: 24px;
+    width: 100%;
+    max-width: 1400px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.page > header {
+    grid-area: masthead;
+    min-width: 0;
+}
+
+.page > aside {
+    grid-area: side;
+    min-width: 0;
+}
+
+.page > main {
+    grid-area: main;
+    min-width: 0;
+}
+
+.page > footer {
+    grid-area: foot;
+    min-width: 0;
+}
+
+/* 4. HEADER AND NAVIGATION */
 
 .site-header {
     position: relative;
@@ -244,13 +280,155 @@ body > header:not(.site-header) h2 {
     color: var(--surface-color);
 }
 
-/* 4. GENERAL PAGE LAYOUT */
+/* 5. SIDEBAR */
 
-.home-main {
+.guide-sidebar {
+    position: sticky;
+    position: -webkit-sticky;
+    top: 20px;
+    align-self: start;
+    width: 100%;
+    max-height: calc(100vh - 40px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-medium);
+    background: var(--surface-soft);
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+    z-index: 4;
+}
+
+.guide-sidebar h2 {
+    margin-bottom: 14px;
+    font-size: 1.55rem;
+    line-height: 1.25;
+}
+
+.guide-sidebar h3 {
+    color: var(--brand-color);
+}
+
+.guide-sidebar .sidebar-intro {
+    margin-bottom: 18px;
+    color: var(--muted-color);
+    font-size: 0.88rem;
+    line-height: 1.7;
+}
+
+/* Sidebar navigation */
+
+.page > aside.guide-sidebar nav ul {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin: 20px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.page > aside.guide-sidebar nav li {
+    width: 100%;
+}
+
+.page > aside.guide-sidebar nav a {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--surface-color);
+    color: var(--brand-color);
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.5;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.page > aside.guide-sidebar nav a:hover,
+.page > aside.guide-sidebar nav a[aria-current="page"] {
+    transform: translateX(3px);
+    background: var(--brand-color);
+    color: var(--surface-color);
+}
+
+/* Sidebar quick tip */
+
+.sidebar-tip {
+    margin-top: 24px;
+    padding: 18px;
+    border-left: 3px solid var(--accent-color);
+    border-radius: var(--radius-small);
+    background: var(--surface-color);
+}
+
+.sidebar-tip h3 {
+    margin-bottom: 8px;
+    font-size: 1.05rem;
+}
+
+.sidebar-tip p {
+    margin-bottom: 0;
+    color: var(--muted-color);
+    font-size: 0.86rem;
+    line-height: 1.7;
+}
+
+/* 6. GENERAL PAGE CONTENT */
+
+.page > main.home-main {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.page > main:not(.home-main):not(.place-detail) {
     width: 100%;
     max-width: none;
     margin: 0;
-    padding: 0;
+    padding: 60px 0 80px;
+}
+
+.page > main:not(.home-main):not(.place-detail) > section {
+    margin-bottom: 56px;
+}
+
+.page > main:not(.home-main):not(.place-detail) > section > h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+}
+
+.page > main:not(.home-main):not(.place-detail) > section > h2 {
+    margin-top: 0;
+}
+
+.page > main:not(.home-main):not(.place-detail) article {
+    margin: 22px 0;
+    padding: 28px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-medium);
+    background: var(--surface-color);
+    box-shadow: var(--shadow-soft);
+}
+
+.page > main:not(.home-main):not(.place-detail) article h3 {
+    margin-top: 0;
+}
+
+.page > main:not(.home-main):not(.place-detail) > section > img,
+.page > main:not(.home-main):not(.place-detail) article img {
+    width: 100%;
+    max-width: 700px;
+    max-height: 460px;
+    margin: 22px 0;
+    border-radius: var(--radius-medium);
+    object-fit: cover;
 }
 
 .travel-guide {
@@ -258,21 +436,7 @@ body > header:not(.site-header) h2 {
     margin: 0 auto;
 }
 
-body > main:not(.home-main) {
-    width: min(var(--content-width), 88%);
-    margin: 0 auto;
-    padding: 60px 0 80px;
-}
-
-body > main:not(.home-main) > section {
-    margin-bottom: 64px;
-}
-
-body > main:not(.home-main) > section > h2 {
-    margin-top: 0;
-}
-
-/* 5. HOMEPAGE HERO */
+/* 7. HOMEPAGE HERO */
 
 .hero {
     display: grid;
@@ -314,6 +478,12 @@ body > main:not(.home-main) > section > h2 {
     line-height: 1.85;
 }
 
+.hero-image {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--radius-medium);
+}
+
 .hero-image img {
     width: 100%;
     height: clamp(300px, 38vw, 490px);
@@ -338,7 +508,7 @@ body > main:not(.home-main) > section > h2 {
     background: var(--accent-color);
 }
 
-/* 6. BUTTONS */
+/* 8. BUTTONS */
 
 .button-link,
 button,
@@ -389,7 +559,7 @@ button:hover {
     color: var(--brand-dark);
 }
 
-/* 7. QUICK CATEGORY LINKS */
+/* 9. QUICK CATEGORY LINKS */
 
 .explore-strip {
     display: grid;
@@ -425,7 +595,7 @@ button:hover {
     background: rgba(255, 255, 255, 0.08);
 }
 
-/* 8. SHARED SECTION HEADINGS */
+/* 10. SHARED SECTION HEADINGS */
 
 .destinations-section,
 .guide-section,
@@ -458,13 +628,13 @@ button:hover {
     color: var(--muted-color);
 }
 
-/* 9. DESTINATION CARDS */
+/* 11. DESTINATION CARDS */
 
 .destination-grid {
     display: flex;
     flex-wrap: wrap;
+    align-items: stretch;
     gap: 24px;
-
 }
 
 .destination-card {
@@ -539,6 +709,11 @@ button:hover {
 
 .card-content h3 a {
     color: var(--brand-color);
+    transition: color 0.2s ease;
+}
+
+.card-content h3 a:hover {
+    color: var(--accent-dark);
 }
 
 .card-content > p:not(.card-category) {
@@ -557,15 +732,19 @@ button:hover {
     color: var(--brand-color);
     font-size: 0.88rem;
     font-weight: 700;
-    transition: color 0.2s ease, border-color 0.2s ease;
+    transition:
+        color 0.2s ease,
+        border-color 0.2s ease,
+        gap 0.2s ease;
 }
 
 .text-link:hover {
+    gap: 14px;
     color: var(--accent-dark);
     border-color: var(--brand-color);
 }
 
-/* 10. SHARED IDEAS SECTION */
+/* 12. SHARED IDEAS SECTION */
 
 .ideas-section {
     display: grid;
@@ -612,7 +791,7 @@ button:hover {
     font-size: 0.92rem;
 }
 
-/* 11. CREATOR SECTION */
+/* 13. CREATOR SECTION */
 
 .creator-section {
     display: grid;
@@ -638,7 +817,7 @@ button:hover {
     color: var(--muted-color);
 }
 
-/* 12. BEST TIME AND FOOD SECTIONS */
+/* 14. BEST TIME AND FOOD SECTIONS */
 
 .best-time-section {
     display: grid;
@@ -650,6 +829,12 @@ button:hover {
     border: 1px solid var(--border-color);
     border-radius: var(--radius-medium);
     background: var(--surface-soft);
+}
+
+.best-time-image {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--radius-small);
 }
 
 .best-time-image img {
@@ -693,6 +878,7 @@ button:hover {
 }
 
 .food-feature-copy {
+    min-width: 0;
     padding: 30px;
 }
 
@@ -704,7 +890,7 @@ button:hover {
     color: var(--muted-color);
 }
 
-/* 13. CLOSING CALL TO ACTION */
+/* 15. CLOSING CALL TO ACTION */
 
 .closing-section,
 .closing-cta {
@@ -750,12 +936,13 @@ button:hover {
     background: var(--accent-color);
 }
 
-/* 14. DESTINATION DETAIL PAGES */
+/* 16. DESTINATION DETAIL PAGES */
 
-.place-detail {
-    width: min(1060px, 88%);
-    margin: 0 auto;
-    padding: 62px 0 84px;
+.page > main.place-detail {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 62px clamp(10px, 2vw, 28px) 84px;
 }
 
 .place-hero {
@@ -784,6 +971,8 @@ button:hover {
 
 .place-hero figure {
     min-width: 0;
+    overflow: hidden;
+    border-radius: var(--radius-medium);
 }
 
 .place-cover {
@@ -835,7 +1024,7 @@ button:hover {
     color: var(--accent-dark);
 }
 
-/* 15. DETAIL CARDS AND PLACE INFORMATION */
+/* 17. DETAIL CARDS AND PLACE INFORMATION */
 
 .detail-grid {
     display: grid;
@@ -913,7 +1102,7 @@ button:hover {
     color: #515b54;
 }
 
-/* 16. VISITOR NOTES AND RELATED LINKS */
+/* 18. VISITOR NOTES AND RELATED LINKS */
 
 .visitor-note {
     margin: 30px 0 0;
@@ -983,7 +1172,7 @@ button:hover {
     background: var(--surface-soft);
 }
 
-/* 17. BACK TO DISCOVER MANILA */
+/* 19. BACK TO DISCOVER MANILA */
 
 .back-link {
     margin: 42px 0 12px;
@@ -1000,40 +1189,7 @@ button:hover {
     color: var(--surface-color);
 }
 
-/* 18. ABOUT AND CONTACT PAGES */
-
-body > main:not(.home-main):not(.place-detail) > section {
-    margin-bottom: 56px;
-}
-
-body > main:not(.home-main):not(.place-detail) > section > h1 {
-    font-size: clamp(2.5rem, 5vw, 4rem);
-}
-
-body > main:not(.home-main):not(.place-detail) article {
-    margin: 22px 0;
-    padding: 28px;
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-medium);
-    background: var(--surface-color);
-    box-shadow: var(--shadow-soft);
-}
-
-body > main:not(.home-main):not(.place-detail) article h3 {
-    margin-top: 0;
-}
-
-body > main:not(.home-main):not(.place-detail) > section > img,
-body > main:not(.home-main):not(.place-detail) article img {
-    width: 100%;
-    max-width: 700px;
-    max-height: 460px;
-    margin: 22px 0;
-    border-radius: var(--radius-medium);
-    object-fit: cover;
-}
-
-/* 19. TABLES */
+/* 20. TABLES */
 
 table {
     width: 100%;
@@ -1060,7 +1216,7 @@ tr:nth-child(even) td {
     background: #f8f6f0;
 }
 
-/* 20. FORMS AND INPUT CONTROLS */
+/* 21. FORMS AND INPUT CONTROLS */
 
 form {
     width: 100%;
@@ -1157,8 +1313,6 @@ input[type="radio"] + label {
     cursor: pointer;
 }
 
-/* Keep checkbox and radio groups readable */
-
 fieldset label {
     line-height: 1.8;
 }
@@ -1186,7 +1340,25 @@ form input[type="submit"]:hover {
     background: var(--brand-dark);
 }
 
-/* 21. FOOTER */
+/* 22. REUSABLE PLACE CARDS */
+
+.place-card {
+    margin-bottom: 24px;
+    padding: 24px;
+    border: 1px solid var(--border-color);
+    border-left: 5px solid var(--brand-color);
+    border-radius: var(--radius-medium);
+    background: var(--surface-color);
+}
+
+.place-card h3 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    color: var(--brand-color);
+    font-size: 1.3rem;
+}
+
+/* 23. FOOTER */
 
 .site-footer {
     margin-top: 0;
@@ -1227,12 +1399,9 @@ form input[type="submit"]:hover {
     font-size: 0.78rem;
 }
 
-/* 22. TABLET RESPONSIVENESS */
-
-/* 22. TABLET RESPONSIVENESS */
+/* 24. TABLET RESPONSIVENESS */
 
 @media (max-width: 900px) {
-
     .detail-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -1268,11 +1437,21 @@ form input[type="submit"]:hover {
     .hero {
         gap: 35px;
     }
+
+    .page {
+        grid-template-columns: 195px minmax(0, 1fr);
+        gap: 18px;
+        padding: 16px;
+    }
+
+    .guide-sidebar {
+        padding: 16px;
+    }
 }
 
-/* 23. MOBILE RESPONSIVENESS */
+/* 25. MOBILE RESPONSIVENESS */
 
-@media (max-width: 600px) {
+@media (max-width: 759px) {
     :root {
         --page-gutter: 6%;
         --section-space: 58px;
@@ -1280,6 +1459,18 @@ form input[type="submit"]:hover {
 
     body {
         font-size: 15px;
+    }
+
+    .page {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "masthead"
+            "side"
+            "main"
+            "foot";
+        align-items: stretch;
+        gap: 16px;
+        padding: 0;
     }
 
     .site-header {
@@ -1303,6 +1494,25 @@ form input[type="submit"]:hover {
         font-size: 0.84rem;
     }
 
+    .guide-sidebar {
+        position: static;
+        top: auto;
+        width: auto;
+        max-height: none;
+        margin: 0 6%;
+        overflow: visible;
+    }
+
+    .page > main.home-main {
+        width: 100%;
+    }
+
+    .page > main:not(.home-main):not(.place-detail) {
+        width: 88%;
+        margin: 0 auto;
+        padding: 36px 0 52px;
+    }
+
     .hero {
         grid-template-columns: 1fr;
         gap: 25px;
@@ -1318,9 +1528,9 @@ form input[type="submit"]:hover {
         font-size: 0.98rem;
     }
 
-     i.hero-image img {
-    height: 280px;
-    border-radius: var(--radius-medium);
+    .hero-image img {
+        height: 280px;
+        border-radius: var(--radius-medium);
     }
 
     .hero-note {
@@ -1411,13 +1621,9 @@ form input[type="submit"]:hover {
         padding: 50px var(--page-gutter);
     }
 
-    body > main:not(.home-main) {
+    .page > main.place-detail {
         width: 88%;
-        padding: 36px 0 52px;
-    }
-
-    .place-detail {
-        width: 88%;
+        margin: 0 auto;
         padding: 38px 0 54px;
     }
 
@@ -1471,7 +1677,7 @@ form input[type="submit"]:hover {
         margin-top: 30px;
     }
 
-    body > main:not(.home-main):not(.place-detail) article {
+    .page > main:not(.home-main):not(.place-detail) article {
         padding: 22px;
     }
 
@@ -1491,7 +1697,7 @@ form input[type="submit"]:hover {
     }
 }
 
-/* 24. SMALL MOBILE SCREENS */
+/* 26. SMALL MOBILE SCREENS */
 
 @media (max-width: 380px) {
     .site-header nav ul {
@@ -1521,7 +1727,7 @@ form input[type="submit"]:hover {
     }
 }
 
-/* 25. REDUCED MOTION */
+/* 27. REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
     html {
@@ -1535,25 +1741,4 @@ form input[type="submit"]:hover {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
     }
-}
-
-
-/* ========================================
-   MODULE 5.4 - REUSABLE PLACE CARDS
-======================================== */
-
-.place-card {
-    margin-bottom: 24px;
-    padding: 24px;
-    border: 1px solid var(--border-color);
-    border-left: 5px solid var(--brand-color);
-    border-radius: var(--radius-medium);
-    background: var(--surface-color);
-}
-
-.place-card h3 {
-    margin-top: 0;
-    margin-bottom: 12px;
-    color: var(--brand-color);
-    font-size: 1.3rem;
 }

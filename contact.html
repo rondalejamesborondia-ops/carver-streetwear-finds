@@ -1,94 +1,164 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Get in touch with Carver Street Finds. Send questions, suggestions, and recommendations about places around Manila.">
     <title>Contact - Carver Street Finds</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <header>
-        <h1>Carver Street Finds</h1>
+    <div class="page">
 
-        <p>
-            A personal guide to interesting places worth exploring,
-            relaxing in, and discovering around Manila.
-        </p>
+        <!-- HEADER -->
+        <header class="site-header">
+            <a href="index.html" class="site-logo">
+                CARVER STREET FINDS
+                <span>YOUR MANILA TRAVEL GUIDE</span>
+            </a>
 
-        <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
+            <nav aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html" aria-current="page">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
 
-    <main>
 
-        <section>
-            <h2>Contact Me</h2>
+        <!-- SIDEBAR -->
+        <aside class="guide-sidebar">
+            <h2>Explore Manila</h2>
 
-            <p>
-                Have a question, suggestion, or recommendation for a place
-                around Manila? Feel free to send me a message.
+            <p class="sidebar-intro">
+                Discover interesting places, local culture, and hidden
+                spots around Manila.
             </p>
 
-            <form>
+            <nav aria-label="Guide sections">
+                <ul>
+                    <li><a href="index.html#most-loved">Featured Places</a></li>
+                    <li><a href="index.html#foodie-hotspots">Foodie Hotspots</a></li>
+                    <li><a href="index.html#best-time">Travel Guide</a></li>
+                    <li><a href="about.html">About the Creator</a></li>
+                    <li><a href="contact.html" aria-current="page">Get in Touch</a></li>
+                </ul>
+            </nav>
 
-                <fieldset>
-                    <legend>Your details</legend>
+            <div class="sidebar-tip">
+                <h3>Quick Tip</h3>
+                <p>
+                    Wear comfortable shoes and bring water when exploring
+                    Manila's destinations.
+                </p>
+            </div>
+        </aside>
 
-                    <p>
-                        <label for="name">Name:</label><br>
-                        <input type="text" id="name" name="name" required>
-                    </p>
 
-                    <p>
-                        <label for="email">Email:</label><br>
-                        <input type="email" id="email" name="email" required>
-                    </p>
+        <!-- MAIN CONTENT -->
+        <main>
 
-                    <p>
-                        <label for="subject">Subject:</label><br>
-
-                        <select id="subject" name="subject">
-                            <option value="">-- Please choose --</option>
-                            <option value="suggest-place">Suggest a place</option>
-                            <option value="correct-detail">Correct a detail</option>
-                            <option value="ask-question">Ask a question</option>
-                            <option value="other">Something else</option>
-                        </select>
-                    </p>
-
-                    <p>
-                        <label for="message">Message:</label><br>
-
-                        <textarea
-                            id="message"
-                            name="message"
-                            rows="6"
-                            cols="40"
-                            required
-                        ></textarea>
-                    </p>
-
-                </fieldset>
+            <section>
+                <p class="eyebrow">LET'S CONNECT</p>
+                <h2>Contact Me</h2>
 
                 <p>
-                    <button type="submit">Send message</button>
+                    Have a question, suggestion, or recommendation for a place
+                    around Manila? Feel free to send me a message.
                 </p>
 
-            </form>
-        </section>
+                <form action="#" method="post">
 
-    </main>
+                    <fieldset>
+                        <legend>Your details</legend>
 
-    <footer>
-        <p>&copy; 2026 Carver Street Finds</p>
-    </footer>
+                        <p>
+                            <label for="name">Name:</label>
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                placeholder="Enter your name"
+                                autocomplete="name"
+                                required
+                            >
+                        </p>
+
+                        <p>
+                            <label for="email">Email:</label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Enter your email address"
+                                autocomplete="email"
+                                required
+                            >
+                        </p>
+
+                        <p>
+                            <label for="subject">Subject:</label>
+                            <select id="subject" name="subject" required>
+                                <option value="">-- Please choose --</option>
+                                <option value="suggest-place">Suggest a place</option>
+                                <option value="correct-detail">Correct a detail</option>
+                                <option value="ask-question">Ask a question</option>
+                                <option value="other">Something else</option>
+                            </select>
+                        </p>
+
+                        <p>
+                            <label for="message">Message:</label>
+                            <textarea
+                                id="message"
+                                name="message"
+                                rows="6"
+                                placeholder="Write your message here..."
+                                required
+                            ></textarea>
+                        </p>
+
+                    </fieldset>
+
+                    <p>
+                        <button type="submit">Send Message</button>
+                    </p>
+
+                </form>
+
+                <p class="text-muted">
+                    Thank you for taking the time to share your thoughts
+                    and recommendations.
+                </p>
+            </section>
+
+        </main>
+
+
+        <!-- FOOTER -->
+        <footer class="site-footer">
+            <a href="index.html" class="footer-logo">
+                CARVER STREET FINDS
+            </a>
+
+            <p>A personal guide to exploring Manila.</p>
+
+            <p>
+                <a href="index.html">Home</a> |
+                <a href="about.html">About</a> |
+                <a href="contact.html">Contact</a>
+            </p>
+
+            <p class="copyright">
+                &copy; 2026 Carver Street Finds. All rights reserved.
+            </p>
+        </footer>
+
+    </div>
 
 </body>
 </html>
