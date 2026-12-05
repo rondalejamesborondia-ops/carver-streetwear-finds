@@ -1742,3 +1742,79 @@ form input[type="submit"]:hover {
         animation-iteration-count: 1 !important;
     }
 }
+
+
+/* =========================================
+   MODULE 77.4 — MOBILE-FIRST RESPONSIVE GRID
+========================================= */
+
+/* Base layout: Mobile */
+.page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+        "masthead"
+        "main"
+        "side"
+        "foot";
+    gap: 20px;
+    width: 100%;
+    max-width: 1400px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+.page > header {
+    grid-area: masthead;
+    min-width: 0;
+}
+
+.page > aside {
+    grid-area: side;
+    min-width: 0;
+}
+
+.page > main {
+    grid-area: main;
+    min-width: 0;
+}
+
+.page > footer {
+    grid-area: foot;
+    min-width: 0;
+}
+
+/* Place cards: adapt to available space */
+.destination-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+}
+
+.destination-card {
+    min-width: 0;
+}
+
+/* Prevent images and content from overflowing */
+.page img {
+    max-width: 100%;
+    height: auto;
+}
+
+.page > * {
+    max-width: 100%;
+}
+
+/* Tablet and larger */
+@media (min-width: 700px) {
+    .page {
+        grid-template-columns: 220px minmax(0, 1fr);
+        grid-template-areas:
+            "masthead masthead"
+            "side     main"
+            "foot     foot";
+        gap: 24px;
+        padding: 20px;
+    }
+}
